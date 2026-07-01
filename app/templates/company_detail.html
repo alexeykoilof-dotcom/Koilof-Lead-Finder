@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}{{ company.name }} · Koilof{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>{{ company.name }}</h1>
+    <p>{{ company.category or "Без категории" }} · {{ company.city or "Город не указан" }} · {{ company.source.value }}</p>
+  </div>
+  <a class="button" href="/ui/companies">Назад</a>
+</section>
+
+<section class="detail-grid">
+  <div class="panel">
+    <h2>Данные</h2>
+    <dl>
+      <dt>Адрес</dt><dd>{{ company.address or "—" }}</dd>
+      <dt>Телефон</dt><dd>{{ company.phone or "—" }}</dd>
+      <dt>Email</dt><dd>{{ company.email or "—" }}</dd>
+      <dt>Telegram</dt><dd>{{ company.telegram or "—" }}</dd>
+      <dt>Сайт</dt><dd>{{ company.website_url or "—" }}</dd>
+      <dt>Рейтинг</dt><dd>{{ company.rating or "—" }} / {{ company.reviews_count or 0 }} отзывов</dd>
+      <dt>Статус</dt><dd><span class="pill">{{ company.status }}</span></dd>
+    </dl>
+    <form method="post" action="/ui/companies/{{ company.id }}/suppress" class="inline-form">
+      <input name="reason" value="ручной отказ / не писать">
+      <button class="button danger" type="submit">Не писать</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>Действия</h2>
+    <div class="action-row">
+      <form method="post" action="/ui/companies/{{ company.id }}/audit"><button class="button" type="submit">Аудит сайта</button></form>
+      <form method="post" action="/ui/companies/{{ company.id }}/score"><button class="button" type="submit">Скоринг</button></form>
+      <form method="post" action="/ui/companies/{{ company.id }}/generate-message">
+        <input type="hidden" name="channel" value="email">
+        <button class="button primary" type="submit">Сгенерировать email</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="two-col">
+  <div>
+    <h2>Аудиты</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Оценка</th><th>HTTP</th><th>Проблемы</th></tr></thead>
+      <tbody>
+      {% for audit in company.audits %}
+        <tr>
+          <td>{{ audit.id }}</td>
+          <td>{{ audit.score }}</td>
+          <td>{{ audit.http_status or "—" }}</td>
+          <td>{{ audit.problems_json|join(", ") }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <h2>Скоринг</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Оценка</th><th>Приоритет</th><th>Причина</th></tr></thead>
+      <tbody>
+      {% for score in company.lead_scores %}
+        <tr>
+          <td>{{ score.id }}</td>
+          <td>{{ score.score }}</td>
+          <td><span class="pill">{{ score.priority.value }}</span></td>
+          <td>{{ score.reason }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Сообщения</h2>
+  {% for draft in company.message_drafts %}
+  <form class="message-editor" method="post" action="/ui/messages/{{ draft.id }}/edit">
+    <div class="message-head">
+      <strong>#{{ draft.id }} · {{ draft.channel.value }} · {{ draft.status.value }}</strong>
+      <div class="action-row">
+        <button class="button" type="submit">Сохранить</button>
+      </div>
+    </div>
+    <input name="subject" value="{{ draft.subject or '' }}" placeholder="Тема">
+    <textarea name="message_text" rows="14">{{ draft.message_text }}</textarea>
+  </form>
+  <div class="action-row message-actions">
+    <form method="post" action="/ui/messages/{{ draft.id }}/approve"><button class="button" type="submit">Подтвердить</button></form>
+    <form method="post" action="/ui/messages/{{ draft.id }}/send"><button class="button primary" type="submit">Проверить отправку</button></form>
+  </div>
+  {% endfor %}
+</section>
+
+<section>
+  <h2>История контактов</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Канал</th><th>Статус</th><th>Когда</th></tr></thead>
+    <tbody>
+    {% for item in company.contact_history %}
+      <tr><td>{{ item.id }}</td><td>{{ item.channel }}</td><td>{{ item.status }}</td><td>{{ item.created_at }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

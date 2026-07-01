@@ -1,0 +1,5 @@
+name,city,category,address,phone,email,telegram,website_url,rating,reviews_count,source_external_id
+Clinic Good Smile,Москва,стоматология,"ул. Лесная, 10","+7 (999) 111-22-33",hello@good-smile.example,@goodsmile,good-smile.example,4.6,87,manual-001
+Studio North,Санкт-Петербург,салон красоты,"Невский проспект, 20","+7 921 555-12-12",,https://t.me/studionorth,,3.8,42,manual-002
+Repair Pro,Казань,ремонт техники,"ул. Баумана, 7","+7 843 123-45-67",info@repair-pro.example,,http://repair-pro.example,4.2,18,manual-003
+

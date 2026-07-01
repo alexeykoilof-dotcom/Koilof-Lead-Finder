@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Добавить компанию · Koilof{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Ручной импорт</h1>
+    <p>MVP начинает с ручной проверки и CSV/API-адаптеров, без агрессивного сбора данных.</p>
+  </div>
+</section>
+
+<form class="form-grid" action="/ui/companies" method="post">
+  <label>Название <input name="name" required></label>
+  <label>Город <input name="city" placeholder="Москва"></label>
+  <label>Категория <input name="category" placeholder="стоматология"></label>
+  <label>Адрес <input name="address"></label>
+  <label>Телефон <input name="phone"></label>
+  <label>Email <input name="email" type="email"></label>
+  <label>Telegram <input name="telegram" placeholder="@company"></label>
+  <label>Сайт <input name="website_url" placeholder="https://example.ru"></label>
+  <div class="form-actions">
+    <button class="button primary" type="submit">Сохранить лид</button>
+    <a class="button" href="/ui/companies">К списку</a>
+  </div>
+</form>
+{% endblock %}
+

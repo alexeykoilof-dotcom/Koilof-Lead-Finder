@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Компании · Koilof{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Компании</h1>
+    <p>Лиды, найденные через API или добавленные вручную.</p>
+  </div>
+  <a class="button primary" href="/ui/search">Добавить</a>
+</section>
+
+<table>
+  <thead>
+    <tr>
+      <th>Название</th>
+      <th>Источник</th>
+      <th>Город</th>
+      <th>Категория</th>
+      <th>Контакт</th>
+      <th>Сайт</th>
+      <th>Статус</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for company in companies %}
+    <tr>
+      <td><a href="/ui/companies/{{ company.id }}">{{ company.name }}</a></td>
+      <td>{{ company.source.value }}</td>
+      <td>{{ company.city or "—" }}</td>
+      <td>{{ company.category or "—" }}</td>
+      <td>{{ company.email or company.phone or company.telegram or "—" }}</td>
+      <td>{{ company.website_url or "—" }}</td>
+      <td><span class="pill">{{ company.status }}</span></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Koilof Lead Finder{% endblock %}</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Koilof Lead Finder</a>
+    <nav class="nav">
+      <a href="/">Панель</a>
+      <a href="/ui/search">Поиск</a>
+      <a href="/ui/companies">Компании</a>
+      <a href="/ui/messages">Сообщения</a>
+      <a href="/docs">API</a>
+    </nav>
+  </header>
+  <main class="layout">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
